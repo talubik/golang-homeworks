@@ -1,0 +1,26 @@
+name : CI
+
+on:
+  push:
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-go@v4
+      with:
+        go-version: 1.26
+    
+    - name: Run golangci-lint
+      uses: golangci/golangci-lint-action@v6
+      with:
+        working-directory: ./task1_solution
+
+    - name: Run tests
+      working-directory: ./task1_solution
+      run: go test -v ./...
+    
