@@ -9,8 +9,8 @@ import (
 
 func TestParseInput(t *testing.T) {
 	tests := []struct {
-		name      string
-		input     string
+		name          string
+		input         string
 		expectedOwner string
 		expectedRepo  string
 		expectedErr   bool
@@ -41,7 +41,7 @@ func TestFetchRepoInfo(t *testing.T) {
 		switch r.URL.Path {
 		case "/repos/test/repo":
 			w.Header().Set("Content-Type", "application/json")
-			json.NewEncoder(w).Encode(map[string]any{
+			_ = json.NewEncoder(w).Encode(map[string]any{
 				"name":             "fp25",
 				"description":      "I LOVE OCAML",
 				"stargazers_count": 42,
@@ -49,7 +49,7 @@ func TestFetchRepoInfo(t *testing.T) {
 				"created_at":       "2024-01-15T00:00:00Z",
 			})
 		case "/repos/test/bad-json":
-			w.Write([]byte("not json"))
+			_, _ = w.Write([]byte("not json"))
 		default:
 			w.WriteHeader(http.StatusNotFound)
 		}

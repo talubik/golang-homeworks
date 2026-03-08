@@ -18,30 +18,30 @@ type Info struct {
 }
 
 func parseInput(arg string) (string, string, error) {
-    parts := strings.SplitN(arg, "/", 2)
-    if len(parts) != 2 || parts[0] == "" || parts[1] == "" {
-        return "", "", fmt.Errorf("incorrect format: %s", arg)
-    }
-    return parts[0], parts[1], nil
+	parts := strings.SplitN(arg, "/", 2)
+	if len(parts) != 2 || parts[0] == "" || parts[1] == "" {
+		return "", "", fmt.Errorf("incorrect format: %s", arg)
+	}
+	return parts[0], parts[1], nil
 }
 
 func fetchRepoInfo(baseURL, owner, repo string) (*Info, error) {
-    url := fmt.Sprintf("%s/repos/%s/%s", baseURL, owner, repo)
-    response, err := http.Get(url)
-    if err != nil {
-        return nil, fmt.Errorf("request error: %w", err)
-    }
-    defer response.Body.Close()
+	url := fmt.Sprintf("%s/repos/%s/%s", baseURL, owner, repo)
+	response, err := http.Get(url)
+	if err != nil {
+		return nil, fmt.Errorf("request error: %w", err)
+	}
+	defer func() { _ = response.Body.Close() }()
 
-    if response.StatusCode != http.StatusOK {
-        return nil, fmt.Errorf("GitHub API error: %s", response.Status)
-    }
+	if response.StatusCode != http.StatusOK {
+		return nil, fmt.Errorf("GitHub API error: %s", response.Status)
+	}
 
-    var info Info
-    if err := json.NewDecoder(response.Body).Decode(&info); err != nil {
-        return nil, fmt.Errorf("error decoding JSON: %w", err)
-    }
-    return &info, nil
+	var info Info
+	if err := json.NewDecoder(response.Body).Decode(&info); err != nil {
+		return nil, fmt.Errorf("error decoding JSON: %w", err)
+	}
+	return &info, nil
 }
 
 func main() {
@@ -65,4 +65,3 @@ func main() {
 	fmt.Printf("Forks: %d\n", info.Forks)
 	fmt.Printf("Created At: %s\n", info.CreatedAt.Format("02 Jan 2006"))
 }
-
