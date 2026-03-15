@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"time"
 
 	"github.com/talubik/golang-homeworks/task2_solution/services/collector/internal/domain"
 )
@@ -48,6 +49,15 @@ func (a *GHAdapter) GetRepoInfo(owner, repo string) (*domain.Repo, error) {
 		Description: ghResp.Description,
 		Stars:       ghResp.Stars,
 		Forks:       ghResp.Forks,
-		CreatedAt:   ghResp.CreatedAt,
+		CreatedAt:   formatTime(ghResp.CreatedAt),
 	}, nil
+}
+
+func formatTime(s string) string {
+	t, err := time.Parse(time.RFC3339, s)
+	if err != nil {
+		return s
+	}
+	moscow := time.FixedZone("MSK", 3*60*60)
+	return t.In(moscow).Format("02.01.2006 15:04:05 MSK")
 }
