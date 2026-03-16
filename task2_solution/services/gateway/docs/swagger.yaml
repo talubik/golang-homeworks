@@ -1,0 +1,59 @@
+basePath: /
+definitions:
+  domain.Repo:
+    properties:
+      created_at:
+        type: string
+      description:
+        type: string
+      forks:
+        type: integer
+      name:
+        type: string
+      stars:
+        type: integer
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: API Gateway for GitHub repository info
+  title: GitHub Repo API
+  version: "1.0"
+paths:
+  /repo/{owner}/{repo}:
+    get:
+      description: Returns GitHub repository information
+      parameters:
+      - description: Repository owner
+        in: path
+        name: owner
+        required: true
+        type: string
+      - description: Repository name
+        in: path
+        name: repo
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/domain.Repo'
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Get repository info
+      tags:
+      - repos
+swagger: "2.0"
