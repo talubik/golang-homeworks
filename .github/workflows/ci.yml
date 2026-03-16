@@ -28,7 +28,7 @@ jobs:
           go test ./...
 
       - name: Lint
-        uses: golangci/golangci-lint-action@v6
+        uses: golangci/golangci-lint-action@v9
         with:
           working-directory: task2_solution/services/${{ matrix.service }}
           version: latest
