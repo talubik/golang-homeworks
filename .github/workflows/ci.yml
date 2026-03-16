@@ -18,7 +18,7 @@ jobs:
 
       - uses: actions/setup-go@v5
         with:
-          go-version-file: task2_solution/services/${{ matrix.service }}/go.mod
+          go-version-file: task2_solution/go.mod
           cache: false
 
       - name: Build & Test
