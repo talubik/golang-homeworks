@@ -1,4 +1,4 @@
-.PHONY: all run build open
+.PHONY: all run build open down
 run:
 	docker compose up --build -d
 
@@ -13,6 +13,9 @@ lint:
 
 test:
 	go test ./...
+
+down:
+	docker compose down --rmi local -v
 
 open:
 	xdg-open http://localhost:8080/swagger/index.html

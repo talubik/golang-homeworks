@@ -55,6 +55,10 @@ make lint  # run golangci-lint
 make fmt   # format code
 ```
 
+```bash
+make down #remove containers and their images
+```
+
 ## Requirements
 
 - Docker + Docker Compose
