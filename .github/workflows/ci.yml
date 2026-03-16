@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        service: [collector, gateway]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: task2_solution/services/${{ matrix.service }}/go.mod
+          cache: false
+
+      - name: Build & Test
+        working-directory: task2_solution/services/${{ matrix.service }}
+        run: |
+          go build ./...
+          go test ./...
+
+      - name: Lint
+        uses: golangci/golangci-lint-action@v6
+        with:
+          working-directory: task2_solution/services/${{ matrix.service }}
+          version: latest

@@ -1,13 +1,13 @@
 package handler
 
 import (
-    "net/http"
+	"net/http"
 
-    "github.com/gin-gonic/gin"
-    "google.golang.org/grpc/codes"
-    "google.golang.org/grpc/status"
+	"github.com/gin-gonic/gin"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 
-    "github.com/talubik/golang-homeworks/task2_solution/services/gateway/internal/domain"
+	"github.com/talubik/golang-homeworks/task2_solution/services/gateway/internal/domain"
 )
 
 type RepoUseCase interface {
@@ -38,18 +38,18 @@ func (h *HTTPHandler) RegisterRoutes(router *gin.Engine) {
 // @Failure      500    {object}  map[string]string
 // @Router       /repo/{owner}/{repo} [get]
 func (h *HTTPHandler) GetRepo(c *gin.Context) {
-    owner := c.Param("owner")
-    repo := c.Param("repo")
+	owner := c.Param("owner")
+	repo := c.Param("repo")
 
-    result, err := h.useCase.Execute(owner, repo)
-    if err != nil {
-        if st, ok := status.FromError(err); ok && st.Code() == codes.NotFound {
-            c.JSON(http.StatusNotFound, gin.H{"error": st.Message()})
-            return
-        }
-        c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
-        return
-    }
+	result, err := h.useCase.Execute(owner, repo)
+	if err != nil {
+		if st, ok := status.FromError(err); ok && st.Code() == codes.NotFound {
+			c.JSON(http.StatusNotFound, gin.H{"error": st.Message()})
+			return
+		}
+		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
 
-    c.JSON(http.StatusOK, result)
+	c.JSON(http.StatusOK, result)
 }

@@ -1,9 +1,9 @@
 package domain
 
 type Repo struct {
-	Name string
+	Name        string
 	Description string
-	Stars int
-	Forks int
-	CreatedAt string
+	Stars       int
+	Forks       int
+	CreatedAt   string
 }
